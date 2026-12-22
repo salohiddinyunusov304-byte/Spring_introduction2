@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns:aop="http://www.springframework.org/schema/aop"
+       xsi:schemaLocation="
+           http://www.springframework.org/schema/beans
+           http://www.springframework.org/schema/beans/spring-beans.xsd
+           http://www.springframework.org/schema/aop
+           http://www.springframework.org/schema/aop/spring-aop.xsd">
+
+    <bean id="performance" class="org.example.Performace"/>
+    <bean id="myspringaop" class="org.example.MySpringAOP"/>
+
+    <!--    Oldin yoki keyin ishlaydi-->
+    <aop:config>
+        <aop:aspect ref="myspringaop">
+            <aop:before method="silence" pointcut="execution(* org.example.Performace.perform(..))"/>
+            <aop:after-throwing method="error" pointcut="execution(* org.example.Performace.perform(..))"/>
+            <aop:after-returning method="clubs" pointcut="execution(* org.example.Performace.perform(..))"/>
+            <aop:around method="titre" pointcut="execution(* org.example.Performace.perform(..))"/>
+        </aop:aspect>
+    </aop:config>
+
+    <!--    Istagan joyda ishlaydi Doim-->
+<!--    <aop:config>-->
+<!--        <aop:aspect ref="myspringaop">-->
+<!--            <aop:around method="clubs" pointcut="execution(* org.example.Performace.perform())"/>-->
+<!--        </aop:aspect>-->
+<!--    </aop:config>-->
+
+</beans>
